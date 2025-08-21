@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaña Donación de Sangre</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #c62828;
+            text-align: center;
+        }
+        fieldset {
+            border: 2px solid #c62828;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        legend {
+            color: #c62828;
+            font-weight: bold;
+            padding: 0 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #c62828;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 0 auto;
+        }
+        button:hover {
+            background-color: #b71c1c;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #ffebee;
+            display: none;
+        }
+        .info {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Campaña de Donación de Sangre</h1>
+        <p class="info">Por donar sangre recibirás un descuento en tus pasajes de metro según tu tipo de sangre. El pasaje normal tiene un valor de $3,450.</p>
+       
+        <fieldset>
+            <legend>Datos del donante</legend>
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" placeholder="Ej: José Luis Acevedo">
+           
+            <label for="documento">Número de documento:</label>
+            <input type="text" id="documento" placeholder="Ej: CC.4554654">
+           
+            <label for="tipoSangre">Tipo de sangre:</label>
+            <select id="tipoSangre">
+                <option value="">-- Seleccione --</option>
+                <option value="O">Tipo O</option>
+                <option value="A">Tipo A</option>
+                <option value="B">Tipo B</option>
+                <option value="AB">Tipo AB</option>
+            </select>
+        </fieldset>
+       
+        <button onclick="calcularDescuento()">Calcular Descuento</button>
+       
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcularDescuento() {
+            // Obtener valores del formulario
+            const nombre = document.getElementById('nombre').value.trim();
+            const documento = document.getElementById('documento').value.trim();
+            const tipoSangre = document.getElementById('tipoSangre').value;
+           
+            // Validar campos
+            if (!nombre || !documento || !tipoSangre) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+           
+            // Definir valores según tipo de sangre
+            const VALOR_PASAJE = 3450;
+            let porcentajeDescuento = 0;
+            let mensajeStock = '';
+           
+            switch(tipoSangre) {
+                case 'AB': // Más escaso (32 unidades)
+                    porcentajeDescuento = 30;
+                    mensajeStock = ' (Tipo más escaso - Stock: 32 unidades)';
+                    break;
+                case 'B': // Segundo más escaso (596 unidades)
+                    porcentajeDescuento = 25;
+                    mensajeStock = ' (Stock: 596 unidades)';
+                    break;
+                case 'A': // Tercero más escaso (1369 unidades)
+                    porcentajeDescuento = 20;
+                    mensajeStock = ' (Stock: 1,369 unidades)';
+                    break;
+                case 'O': // Menos escaso (3287 unidades)
+                    porcentajeDescuento = 15;
+                    mensajeStock = ' (Stock: 3,287 unidades)';
+                    break;
+            }
+           
+            // Calcular valores
+            const valorDescuento = VALOR_PASAJE * porcentajeDescuento / 100;
+            const totalPagar = VALOR_PASAJE - valorDescuento;
+           
+            // Mostrar resultados
+            const resultado = document.getElementById('resultado');
+            resultado.innerHTML = `
+                <h3>${nombre}</h3>
+                <p>${documento}</p>
+                <p>Tipo de sangre: ${tipoSangre}${mensajeStock}</p>
+                <hr>
+                <p><strong>VALOR FULL PASAJE:</strong> $${VALOR_PASAJE.toLocaleString()}</p>
+                <p><strong>DESCUENTO (${porcentajeDescuento}%):</strong> $${valorDescuento.toLocaleString()}</p>
+                <p><strong>TOTAL A PAGAR:</strong> $${totalPagar.toLocaleString()}</p>
+            `;
+            resultado.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
